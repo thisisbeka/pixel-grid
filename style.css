@@ -1,0 +1,51 @@
+* { box-sizing: border-box }
+body { margin: auto; padding: 0 24px; max-width: 1060px; font: 16px/1.4 system-ui,sans-serif; color: #202332; background: #eceef5 }
+header,.line,.color { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px }
+header { margin: 24px 0 }
+h1,h2 { margin: 0; letter-spacing: -.04em }
+h1 { font: bold 29px/1.2 monospace; letter-spacing: -.07em }
+h1 i { display: inline-block; width: 9px; height: 9px; background:#262c40; box-shadow: 10px 0 #262c40,20px 0 #262c40,0 10px #262c40,10px 10px #7de1c8,20px 10px #262c40,0 20px #262c40,20px 20px #262c40; margin: 0 30px 16px 0 }
+h2 { font-size: 19px; margin: 20px 0 12px }
+h2:first-child { margin-top: 0 }
+button,select,input { font: 600 14px/1.4 system-ui; background: white; color: inherit; border: 1px solid #cbcdd9; padding: 10px 13px; border-radius: 9px; cursor: pointer; min-width: 0 }
+button:hover:enabled { border-color: currentColor }
+button:disabled { cursor: default; opacity: .45 }
+#png { background: #202638; color: white }
+main { display: grid; grid-template-columns: minmax(0,1fr) 312px; gap: 20px; align-items: start }
+.studio,aside { background: white; border-radius: 20px; padding: 22px }
+.studio { background: #22283b; color: white; min-width: 0 }
+.studio button { background: #303850; border-color: #505872 }
+label { cursor: pointer; font-size: 14px }
+input[type=checkbox] { accent-color: #258071; vertical-align: middle }
+.frame { width: min(100%,520px); aspect-ratio: 1; margin: 20px auto; position: relative; background: repeating-conic-gradient(#fff 0 25%,#e9ebf1 0 50%) 0 0 / 24px 24px }
+#canvas,#grid { position: absolute; inset: 0; width: 100%; height: 100% }
+#canvas { image-rendering: pixelated; cursor: crosshair; touch-action: none }
+#grid { pointer-events: none; background-image: linear-gradient(to right,#20263830 1px,transparent 1px),linear-gradient(to bottom,#20263830 1px,transparent 1px) }
+#cursor { pointer-events: none; position: absolute; outline: 2px solid white; box-shadow: inset 0 0 0 2px #25263a }
+.coords { font: 13px monospace; color: #c8ccdc }
+#tools { display: grid; grid-template-columns: 1fr 1fr; gap: 7px }
+#tools button[aria-pressed=true] { background: #93efd7; border-color: #37846c }
+.mirror { display: block; margin-top: 10px }
+#palette { display: grid; gap: 7px; grid-template-columns: repeat(6,1fr) }
+#palette button { aspect-ratio: 1; border: 1px solid #181b3914; padding: 0; border-radius: 7px }
+#palette button[aria-pressed=true] { outline: 2px solid #242639; outline-offset: 2px }
+.color { justify-content: start; margin-top: 14px; font: 16px monospace }
+#color { height: 36px; width: 44px; padding: 2px }
+#size { width: 100% }
+.secondary { margin-top: 10px }
+.secondary button { flex: 1 }
+p,footer { color: #565e73; font-size: 14px }
+p { margin-bottom: 0 }
+footer { padding: 20px 0 30px }
+@media(max-width:800px) {
+  main { grid-template-columns: minmax(0,1fr) }
+  aside,.studio { padding: 15px }
+  #palette { grid-template-columns: repeat(9,1fr) }
+  body { max-width: 620px; padding: 0 12px }
+  #tools { grid-template-columns: repeat(4,1fr) }
+  button,select { padding: 9px 8px; font-size: 13px }
+}
+@media(max-width:380px) {
+  #tools { grid-template-columns: 1fr 1fr }
+  #palette { grid-template-columns: repeat(6,1fr) }
+}

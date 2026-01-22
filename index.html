@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Grid · Пиксельный редактор</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="pixels.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1><i></i>Pixel Grid</h1>
+  <div class="line">
+    <select id="scale" aria-label="Масштаб PNG">
+      <option value="1">1×</option><option value="8">8×</option>
+      <option value="16" selected>16×</option><option value="32">32×</option>
+    </select>
+    <button id="png">Скачать PNG ↓</button>
+  </div>
+</header>
+<main>
+  <section class="studio">
+    <div class="line">
+      <div class="line">
+        <button id="undo" title="Ctrl + Z">↶ Отменить</button>
+        <button id="redo" title="Ctrl + Y">↷ Вернуть</button>
+      </div>
+      <label><input type="checkbox" id="show" checked> Сетка</label>
+    </div>
+    <div class="frame">
+      <canvas aria-label="Полотно. Стрелки перемещают курсор, пробел применяет инструмент." tabindex="0" id="canvas"></canvas>
+      <div id="grid"></div><div id="cursor" hidden></div>
+    </div>
+    <div class="line coords"><span id="where">Выберите клетку</span><span id="output"></span></div>
+  </section>
+  <aside>
+    <h2>Инструмент</h2>
+    <div id="tools">
+      <button data-tool="pen">Кисть</button>
+      <button data-tool="erase">Ластик</button>
+      <button data-tool="bucket">Заливка</button>
+      <button data-tool="pick">Пипетка</button>
+    </div>
+    <label class="mirror"><input id="mirror" type="checkbox"> Зеркальная кисть</label>
+    <h2>Палитра</h2>
+    <div id="palette"></div>
+    <label class="color"><input type="color" id="color" value="#ff735e"><span id="hex"></span></label>
+    <h2>Холст</h2>
+    <select id="size" aria-label="Размер холста">
+      <option value="8">8 × 8</option><option value="16" selected>16 × 16</option>
+      <option value="24">24 × 24</option><option value="32">32 × 32</option>
+      <option value="48">48 × 48</option><option value="64">64 × 64</option>
+    </select>
+    <div class="line secondary">
+      <button id="clear">Очистить</button><button id="sample">Пример</button>
+    </div>
+    <p>Клетчатый фон прозрачный. В файл попадают только закрашенные пиксели.</p>
+  </aside>
+</main>
+<footer>Рисунок живёт в этой вкладке. Скачайте PNG перед перезагрузкой.</footer>
+</body>
+</html>

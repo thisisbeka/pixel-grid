@@ -1,0 +1,12 @@
+{
+  "name": "pixel-grid",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Beka (https://github.com/thisisbeka)",
+  "description": "Браузерный редактор пиксельных рисунков с палитрой, отменой действий и экспортом PNG."
+}
